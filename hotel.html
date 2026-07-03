@@ -1,0 +1,1148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Starlight Grand Hotel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--gold:#c8a24a;--gold-light:#e6cf8b;--navy:#10233f;--navy-soft:#1b3358;--cream:#f7f3ea;--ink:#23262e;--ok:#2e8b57;--alert:#d9534f}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body.simple .xtra{display:none!important}
+  body,input,select,textarea,button{font-family:'Poppins',Arial,Helvetica,sans-serif}
+  body{color:var(--ink);background:var(--cream);font-size:16px}
+  h2,h3,h4,#staffTitle,.hero h2{font-family:'Cinzel',Georgia,serif;letter-spacing:1px;font-weight:600}
+  h1.brand,#rsBrand,#footBrand{font-family:'Cinzel',Georgia,serif;letter-spacing:2px;font-weight:700}
+  #rsBrand{font-size:40px}
+  h1.brand{font-size:30px;margin:0}
+  a{color:inherit}
+
+  /* start screen */
+  #roleScreen{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px;background:linear-gradient(180deg,var(--navy),var(--navy-soft));color:#fff}
+  #roleScreen .crest{font-size:13px;letter-spacing:6px;color:var(--gold-light);text-transform:uppercase}
+  #roleScreen h1{font-size:38px;letter-spacing:2px;margin:6px 0;color:#fff}
+  #roleScreen .stars{color:var(--gold-light);font-size:22px;letter-spacing:5px;margin-bottom:16px}
+  .codebox{background:rgba(255,255,255,.08);border:1px solid var(--gold);border-radius:14px;padding:18px;max-width:380px;width:100%;margin:6px 0 18px}
+  .codebox label{display:block;color:var(--gold-light);font-size:13px;letter-spacing:1px;margin-bottom:6px}
+  .codebox input{width:100%;text-align:center;font-size:26px;letter-spacing:6px;font-family:inherit;padding:10px;border-radius:8px;border:none;text-transform:uppercase;color:var(--navy);font-weight:bold}
+  .codebox small{display:block;color:#c5d0e0;font-size:12px;margin-top:8px}
+  .pick-label{font-size:13px;letter-spacing:2px;color:#9fb2cc;text-transform:uppercase;margin:6px 0 8px}
+  .rolebtns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;max-width:560px}
+  .rolebtns button{font-family:inherit;cursor:pointer;border-radius:12px;padding:14px 16px;font-size:15px;border:1px solid var(--gold);background:transparent;color:#fff;min-width:150px;transition:.15s}
+  .rolebtns button:hover{background:rgba(255,255,255,.12)}
+  .rolebtns .guest{background:var(--gold);color:var(--navy);font-weight:bold;min-width:200px;font-size:17px;padding:16px}
+  .rolebtns button.on2{background:var(--gold);color:var(--navy);font-weight:bold}
+  .rolebtns button .e{display:block;font-size:26px;margin-bottom:5px}
+
+  header{background:linear-gradient(180deg,var(--navy),var(--navy-soft));color:#fff;padding:16px 20px;text-align:center;border-bottom:4px solid var(--gold);position:relative}
+  .crest{font-size:12px;letter-spacing:5px;color:var(--gold-light);text-transform:uppercase}
+  h1.brand{font-size:30px;letter-spacing:2px;margin:3px 0}
+  .tagline{font-size:12px;color:#cfd8e6;font-style:italic}
+  .roletag{position:absolute;right:14px;top:14px;font-size:12px;background:rgba(255,255,255,.12);border:1px solid var(--gold);border-radius:20px;padding:5px 12px;color:var(--gold-light);cursor:pointer}
+
+  nav{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;background:var(--navy);padding:9px;position:sticky;top:0;z-index:10;border-bottom:1px solid #2a456e}
+  nav button{font-family:inherit;font-size:15px;cursor:pointer;color:#dfe7f2;background:transparent;border:1px solid transparent;border-radius:6px;padding:8px 15px;transition:.15s}
+  nav button:hover{background:#21406a}
+  nav button.active{background:var(--gold);color:var(--navy);font-weight:bold}
+
+  main{max-width:920px;margin:0 auto;padding:26px 16px 60px}
+  .page{display:none;animation:fade .3s ease}
+  .page.active{display:block}
+  @keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+  h2{font-size:27px;color:var(--navy);margin-bottom:6px}
+  .sub{color:#6b6f78;font-style:italic;margin-bottom:20px}
+
+  .hero{background:linear-gradient(180deg,rgba(16,35,63,.55),rgba(16,35,63,.78)),url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40"><rect width="40" height="40" fill="%231b3358"/><circle cx="20" cy="20" r="1.5" fill="%23c8a24a"/></svg>');color:#fff;border-radius:14px;padding:44px 24px;text-align:center;margin-bottom:24px;border:1px solid var(--gold)}
+  .hero h2{color:#fff;font-size:30px}
+  .hero p{color:#e7eef8;max-width:560px;margin:10px auto 0}
+  .stars{color:var(--gold-light);font-size:19px;letter-spacing:4px;margin-bottom:8px}
+
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .card{background:#fff;border:1px solid #e7e0cf;border-radius:12px;padding:18px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .card .ico{font-size:30px;margin-bottom:8px}
+  .card h3{color:var(--navy);font-size:19px;margin-bottom:4px}
+  .card p{font-size:14px;color:#5b5f68}
+  .card .price{color:var(--gold);font-weight:bold;margin-top:8px}
+
+  label{display:block;font-size:14px;color:var(--navy);margin:14px 0 5px;font-weight:bold}
+  input,select,textarea{width:100%;font-family:inherit;font-size:15px;padding:11px 12px;border:1px solid #cfc7b3;border-radius:8px;background:#fff}
+  textarea{min-height:90px;resize:vertical}
+  .row{display:flex;gap:14px;flex-wrap:wrap}
+  .row>div{flex:1;min-width:140px}
+  .btn{font-family:inherit;font-size:16px;cursor:pointer;margin-top:20px;background:var(--gold);color:var(--navy);font-weight:bold;border:none;border-radius:8px;padding:13px 26px;letter-spacing:.5px;transition:.15s}
+  .btn:hover{background:var(--gold-light)}
+  .btn.ghost{background:transparent;border:1px solid var(--gold);color:var(--navy)}
+  .panel{background:#fff;border:1px solid #e7e0cf;border-radius:12px;padding:22px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+
+  .confirm{background:linear-gradient(135deg,#fff,#fbf6e9);border:2px solid var(--gold);border-radius:12px;padding:24px;margin-top:22px;text-align:center;display:none}
+  .confirm.show{display:block;animation:fade .35s ease}
+  .confirm .big{font-size:22px;color:var(--ok);margin-bottom:8px}
+  .keycard{margin:18px auto 4px;max-width:340px;background:linear-gradient(135deg,var(--navy),var(--navy-soft));color:#fff;border-radius:14px;padding:20px;text-align:left;position:relative;border:1px solid var(--gold);box-shadow:0 6px 18px rgba(16,35,63,.35)}
+  .keycard .kc-crest{font-size:10px;letter-spacing:4px;color:var(--gold-light)}
+  .keycard .kc-name{font-size:18px;margin:6px 0 14px}
+  .keycard .kc-room{font-size:13px;color:#cfd8e6}
+  .keycard .kc-num{font-size:34px;color:var(--gold-light);font-weight:bold;letter-spacing:2px}
+  .keycard .chip{position:absolute;right:18px;top:18px;width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#e6cf8b,#b8902f)}
+
+  .menu-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e7e0cf;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+  .menu-item .mi-left{display:flex;align-items:center;gap:12px}
+  .menu-item .mi-ico{font-size:24px}
+  .menu-item h4{color:var(--navy);font-size:16px}
+  .menu-item .mi-price{color:var(--gold);font-size:14px;font-weight:bold}
+  .qtybtn{font-family:inherit;width:32px;height:32px;border-radius:50%;border:1px solid var(--gold);background:#fff;color:var(--navy);font-size:18px;cursor:pointer}
+  .qty{min-width:22px;text-align:center;font-weight:bold;display:inline-block}
+  .cart{position:sticky;bottom:0;background:var(--navy);color:#fff;border-radius:12px;padding:14px 18px;margin-top:18px;display:flex;justify-content:space-between;align-items:center}
+  .cart .total{font-size:18px;color:var(--gold-light);font-weight:bold}
+
+  /* ===== STAFF VIEW ===== */
+  #staffView{display:none}
+  .desk-head{background:linear-gradient(180deg,var(--navy),var(--navy-soft));color:#fff;padding:14px 18px;border-bottom:4px solid var(--gold)}
+  .dh-row{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .dh-left{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .desk-head h2{color:#fff;margin:0;font-size:22px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid var(--gold);border-radius:20px;padding:5px 12px;font-size:13px;color:var(--gold-light)}
+  .tipjar{background:rgba(46,139,87,.25);border:1px solid #5fcf94;border-radius:20px;padding:5px 12px;font-size:14px;color:#bff5d6;font-weight:bold;font-family:sans-serif}
+  .status{display:flex;align-items:center;gap:7px;font-size:13px;color:#cfd8e6}
+  .dot{width:10px;height:10px;border-radius:50%;background:#888}
+  .dot.on{background:#3ad17a;box-shadow:0 0 8px #3ad17a}
+  .badge{background:var(--alert);color:#fff;border-radius:20px;padding:2px 10px;font-size:13px;font-weight:bold;font-family:sans-serif}
+  .desk-toolbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:10px;font-family:sans-serif;font-size:13px}
+  .toggle{cursor:pointer;background:rgba(255,255,255,.1);border:1px solid #3a5a85;border-radius:20px;padding:5px 12px;color:#dfe7f2}
+  .toggle.on{background:var(--gold);color:var(--navy);border-color:var(--gold);font-weight:bold}
+  .clearbtn{cursor:pointer;background:transparent;border:1px solid #6b4a4a;color:#e6b3b3;border-radius:20px;padding:5px 12px;font-family:sans-serif;font-size:13px}
+
+  .gmsg{background:#fff;border:1px solid #e7e0cf;border-left:6px solid var(--ok);border-radius:10px;padding:12px 14px;margin-bottom:10px;animation:fade .3s ease}
+  .gmsg .gm-from{font-weight:bold;color:var(--navy);font-size:18px}
+  .gmsg .gm-time{font-size:13px;color:#9a9ea6;font-family:sans-serif;float:right}
+  #gMsgBadge{color:#fff;background:var(--alert);border-radius:20px;padding:0 7px;font-size:12px;font-family:sans-serif;margin-left:4px}
+  #gMsgBadge:empty{display:none}
+  .qchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .qchips button{font-family:inherit;font-size:13px;cursor:pointer;background:#f4eedd;border:1px solid var(--gold);color:var(--navy);border-radius:16px;padding:6px 12px}
+  .qchips button:hover{background:var(--gold-light)}
+  .faq-item{background:#fff;border:1px solid #e7e0cf;border-radius:10px;margin-bottom:10px;overflow:hidden;cursor:pointer}
+  .faq-q{padding:14px 16px;font-weight:600;color:var(--navy);display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .faq-q .arr{color:var(--gold);transition:transform .2s}
+  .faq-item.open .faq-q .arr{transform:rotate(90deg)}
+  .faq-a{display:none;padding:0 16px 14px;color:#555;line-height:1.6}
+  .faq-item.open .faq-a{display:block}
+  .trivia-q{font-size:19px;color:var(--navy);font-weight:600;margin-bottom:14px}
+  .trivia-opts button{display:block;width:100%;text-align:left;font-family:inherit;font-size:15px;cursor:pointer;background:#faf6ec;border:1px solid var(--gold);color:var(--ink);border-radius:8px;padding:12px 14px;margin-bottom:10px}
+  .trivia-opts button:hover{background:var(--gold-light)}
+  .trivia-opts button.right{background:#dff3e6;border-color:var(--ok);color:var(--ok);font-weight:600}
+  .trivia-opts button.wrong{background:#fbe3e1;border-color:var(--alert);color:var(--alert)}
+  .trivia-score{font-family:sans-serif;color:var(--gold);font-weight:bold;margin-bottom:12px}
+  .starpick{font-size:34px;letter-spacing:4px;cursor:pointer;color:#d8cfb8}
+  .starpick span{cursor:pointer}
+  .starpick span.lit{color:var(--gold)}
+  .shop-bal{font-size:17px;color:var(--navy);margin-bottom:14px;text-align:center;background:#faf6ec;border:1px solid var(--gold);border-radius:10px;padding:10px}
+  .shop-item{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#fff;border:1px solid #e7e0cf;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+  .shop-item .si-left{display:flex;align-items:center;gap:12px}
+  .shop-item .si-ico{font-size:26px}
+  .shop-item .si-cost{color:var(--gold);font-weight:bold;font-family:sans-serif;font-size:13px}
+  .shop-item button{font-family:inherit;cursor:pointer;background:var(--gold);color:var(--navy);font-weight:600;border:none;border-radius:8px;padding:8px 14px}
+  .shop-item button:hover{background:var(--gold-light)}
+  .lead-row{display:flex;justify-content:space-between;padding:10px 4px;border-bottom:1px solid #eee;font-size:16px}
+  .lead-amt{color:var(--gold);font-weight:bold;font-family:sans-serif}
+  .cust{background:#fff;border:1px solid #e7e0cf;border-radius:10px;padding:12px 14px;margin-bottom:10px}
+  .cust.out{opacity:.55}
+  .cust .cust-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+  .cust h4{color:var(--navy);font-size:16px;margin:0}
+  .cust .cust-room{font-family:sans-serif;font-size:12px;color:#fff;background:var(--navy);border-radius:5px;padding:1px 8px}
+  .cust .cust-acct{font-size:13px;color:#777;margin-top:3px}
+  .cust .cust-btns{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
+  .cust .cust-btns button{font-family:sans-serif;font-size:12px;cursor:pointer;border-radius:16px;padding:6px 12px;border:1px solid var(--gold);background:#faf6ec;color:var(--navy)}
+  .cust .cust-btns button.out{border-color:#c98;color:#a55;background:#fbf1ec}
+  .lost-item{background:#fff;border:1px solid #e7e0cf;border-left:6px solid var(--gold);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+  .lost-item.claimed{opacity:.6;border-left-color:var(--ok)}
+  .lost-item h4{color:var(--navy);font-size:16px;margin-bottom:3px}
+  .lost-item p{font-size:13px;color:#666}
+  .lost-item button{font-family:inherit;cursor:pointer;background:transparent;border:1px solid var(--ok);color:var(--ok);border-radius:8px;padding:6px 14px;margin-top:8px;font-size:13px}
+  .desk-body{max-width:760px;margin:0 auto;padding:18px 14px 70px}
+  .empty{text-align:center;color:#8a8e96;padding:50px 10px;font-style:italic}
+  .compose{background:#fff;border:2px solid var(--gold);border-radius:12px;padding:16px;margin-bottom:16px;box-shadow:0 2px 6px rgba(0,0,0,.05)}
+  .compose .c-title{font-family:'Cinzel',Georgia,serif;color:var(--navy);font-size:18px;font-weight:600;margin-bottom:6px}
+  .compose .c-row{display:flex;gap:10px;flex-wrap:wrap}
+  .compose .c-row>*{flex:1;min-width:150px}
+  .compose .btn{margin-top:12px}
+  .compose .qmsgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .compose .qmsgs button{font-family:sans-serif;font-size:12px;cursor:pointer;background:#f4eedd;border:1px solid var(--gold);color:var(--navy);border-radius:16px;padding:5px 11px}
+  .compose .qmsgs button:hover{background:var(--gold-light)}
+  .mail{background:#fff;border:1px solid #e7e0cf;border-radius:10px;margin-bottom:10px;overflow:hidden;box-shadow:0 2px 6px rgba(0,0,0,.05);animation:pop .35s ease}
+  @keyframes pop{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+  .mail.fresh{box-shadow:0 0 0 2px var(--alert),0 2px 6px rgba(0,0,0,.05)}
+  .mail-row{display:flex;align-items:center;gap:12px;padding:12px 14px;cursor:pointer}
+  .mail-av{width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:22px;background:#f1ead7;flex:0 0 auto}
+  .mail-mid{flex:1;min-width:0}
+  .mail-from{font-size:14px;color:var(--navy);display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+  .chip{font-family:sans-serif;font-size:10px;text-transform:uppercase;letter-spacing:.5px;color:#fff;border-radius:5px;padding:1px 7px}
+  .chip.order{background:#c0392b}.chip.booking{background:#2c6fbb}.chip.checkin{background:#2e8b57}.chip.email{background:#7a4fb5}.chip.event{background:#d98a00}.chip.task{background:#555}.chip.review{background:#c8a24a}.chip.announce{background:#1b7a8c}
+  .mail-subj{font-size:16px;color:var(--ink);font-weight:bold;margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mail-snip{font-size:13px;color:#8a8e96;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .mail-right{text-align:right;flex:0 0 auto}
+  .mail-time{font-size:12px;color:#9a9ea6;font-family:sans-serif}
+  .unread-dot{width:10px;height:10px;border-radius:50%;background:var(--alert);margin:6px 0 0 auto}
+  .mail.read .mail-subj{font-weight:normal}
+  .mail.read .unread-dot{display:none}
+  .mail-body{display:none;padding:0 16px 16px 16px;border-top:1px solid #f0ead9}
+  .mail.open{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold-light),0 4px 12px rgba(16,35,63,.12)}
+  .mail.open .mail-row{background:#fbf6ea}
+  .mail.open .mail-av{background:var(--gold);transform:scale(1.06)}
+  .mail.open .mail-body{display:block;animation:fade .25s ease}
+  .mail-body p{font-size:15px;color:#444;line-height:1.6;margin:12px 0}
+  .grp{font-family:sans-serif;font-size:11px;text-transform:uppercase;letter-spacing:1px;color:#9a9ea6;margin:12px 0 6px}
+  .replyrow{display:flex;gap:8px;margin-bottom:10px}
+  .replyrow input{flex:1}
+  .replyrow button{font-family:inherit;cursor:pointer;background:var(--gold);color:var(--navy);font-weight:600;border:none;border-radius:8px;padding:0 18px}
+  .replyrow button:hover{background:var(--gold-light)}
+  .replies,.assign{display:flex;flex-wrap:wrap;gap:8px}
+  .replies button{font-family:sans-serif;font-size:13px;cursor:pointer;background:#f4eedd;border:1px solid var(--gold);color:var(--navy);border-radius:18px;padding:7px 13px}
+  .replies button:hover{background:var(--gold-light)}
+  .assign button{font-family:sans-serif;font-size:12px;cursor:pointer;background:#fff;border:1px solid #b9c4d6;color:var(--navy);border-radius:18px;padding:6px 11px}
+  .assign button:hover{background:#eef2f8}
+  .handled-note{margin-top:12px;color:var(--ok);font-weight:bold;display:none}
+  .mail.handled .handled-note{display:block}
+  .mail.handled .replies,.mail.handled .assign,.mail.handled .grp{display:none}
+  .mail.handled{opacity:.7}
+
+  /* rotation timer */
+  .rot{position:fixed;bottom:14px;left:14px;z-index:80;display:none;align-items:center;gap:6px;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:30px;padding:6px 10px;box-shadow:0 6px 18px rgba(0,0,0,.3);font-family:sans-serif}
+  .rot.show{display:flex}
+  .rot-clock{color:var(--gold-light);font-weight:bold;font-size:16px;min-width:50px;text-align:center;letter-spacing:1px}
+  .rot-btn{cursor:pointer;background:rgba(255,255,255,.12);border:1px solid #3a5a85;color:#fff;border-radius:50%;width:26px;height:26px;font-size:12px;line-height:1;display:flex;align-items:center;justify-content:center;padding:0}
+  .rot-btn:hover{background:var(--gold);color:var(--navy)}
+  .rot-label{font-size:10px;color:#9fb2cc;text-transform:uppercase;letter-spacing:1px;padding:0 4px}
+  .rot.flash{animation:rotflash .8s ease 0s 5}
+  @keyframes rotflash{0%,100%{background:var(--navy)}50%{background:var(--alert)}}
+
+  #toast{position:fixed;top:14px;left:50%;transform:translateX(-50%) translateY(-140%);z-index:99;background:var(--navy);color:#fff;border:1px solid var(--gold);border-radius:12px;padding:14px 20px;box-shadow:0 8px 24px rgba(0,0,0,.3);transition:transform .35s ease;max-width:90%;text-align:center}
+  #toast.show{transform:translateX(-50%) translateY(0)}
+  #toast b{color:var(--gold-light)}
+
+  footer{text-align:center;padding:22px;color:#8a8e96;font-size:13px;border-top:1px solid #e3dccb}
+</style>
+</head>
+<body>
+
+<!-- ===== START SCREEN ===== -->
+<div id="roleScreen">
+  <div class="crest">&#10022; Established 1925 &#10022;</div>
+  <h1 id="rsBrand">Starlight Grand Hotel</h1>
+  <div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+  <div class="codebox">
+    <label>HOTEL CODE</label>
+    <input id="codeInput" maxlength="6" placeholder="ABCD">
+    <small>Everyone playing must type the SAME code.</small>
+  </div>
+  <div class="pick-label">Who are you?</div>
+  <div class="rolebtns" style="margin-bottom:14px">
+    <button class="guest" onclick="enter('guest')"><span class="e">&#129489;</span>I'm a Guest</button>
+  </div>
+  <div class="pick-label">&mdash; or pick a staff job &mdash;</div>
+  <div class="rolebtns" style="margin-bottom:18px">
+    <button onclick="enter('frontdesk')"><span class="e">&#128231;</span>Front Desk</button>
+    <button onclick="enter('bellhop')"><span class="e">&#129523;</span>Bellhop</button>
+    <button onclick="enter('housekeeping')"><span class="e">&#129529;</span>Housekeeping</button>
+    <button onclick="enter('concierge')"><span class="e">&#128276;</span>Concierge</button>
+    <button onclick="enter('manager')"><span class="e">&#128188;</span>Manager</button>
+  </div>
+  <div>
+    <button id="simpleToggle" class="toggle" onclick="toggleSimple()" style="cursor:pointer">&#10024; Simple Mode: OFF</button>
+    <div style="color:#9fb2cc;font-size:12px;margin-top:6px">Just the basics &mdash; no surprises or extra features</div>
+  </div>
+</div>
+
+<!-- ===== GUEST VIEW ===== -->
+<div id="guestView" style="display:none">
+  <header>
+    <div class="roletag" onclick="goHome()">Code: <b id="codeShow"></b> &middot; Switch</div>
+    <div class="crest">&#10022; Established 1925 &#10022;</div>
+    <h1 class="brand" id="brandName">Starlight Grand Hotel</h1>
+    <div class="tagline">Where every guest is royalty</div>
+  </header>
+  <nav>
+    <button class="active" onclick="show('home',this)">Home</button>
+    <button onclick="show('rooms',this)">Book a Room</button>
+    <button onclick="show('checkin',this)">Check In</button>
+    <button onclick="show('service',this)">Room Service</button>
+    <button onclick="show('contact',this)">&#9993; Contact Staff</button>
+    <button onclick="show('messages',this)">&#128172; Messages<span id="gMsgBadge"></span></button>
+    <button class="xtra" onclick="show('help',this)">&#10067; Help</button>
+    <button class="xtra" onclick="show('trivia',this)">&#127922; Trivia</button>
+    <button class="xtra" onclick="show('reviews',this)">&#11088; Review</button>
+    <button class="xtra" onclick="show('shop',this)">&#127873; Shop</button>
+    <button class="xtra" onclick="show('wake',this)">&#9200; Wake-Up</button>
+    <button class="xtra" onclick="show('lost',this)">&#129528; Lost &amp; Found</button>
+    <button class="xtra" onclick="show('account',this)">&#128100; My Account</button>
+    <button onclick="show('amenities',this)">Amenities</button>
+  </nav>
+  <main>
+    <section id="home" class="page active">
+      <div class="hero"><div class="stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <h2>Welcome to the Starlight Grand</h2>
+        <p>A five-star escape with luxurious rooms, world-class dining, and service that never sleeps.</p>
+        <button class="btn" onclick="show('rooms',document.querySelectorAll('#guestView nav button')[1])">Book Your Stay</button>
+      </div>
+      <h2>Why guests love us</h2><p class="sub">A taste of what's waiting for you</p>
+      <div class="grid">
+        <div class="card"><div class="ico">&#128719;</div><h3>Luxury Rooms</h3><p>Plush beds, skyline views, 24-hour comfort.</p></div>
+        <div class="card"><div class="ico">&#127869;</div><h3>Fine Dining</h3><p>Gourmet meals delivered to your door.</p></div>
+        <div class="card"><div class="ico">&#127946;</div><h3>Pool &amp; Spa</h3><p>Rooftop pool and serene spa.</p></div>
+        <div class="card"><div class="ico">&#128722;</div><h3>Concierge</h3><p>Whatever you need, whenever you need it.</p></div>
+      </div>
+    </section>
+
+    <section id="rooms" class="page">
+      <h2>Book a Room</h2><p class="sub">Choose your perfect stay</p>
+      <div class="grid" style="margin-bottom:22px">
+        <div class="card"><div class="ico">&#128716;</div><h3>Standard Room</h3><p>Cozy for 2 guests.</p><div class="price">$99 / night</div></div>
+        <div class="card"><div class="ico">&#128719;</div><h3>Deluxe Suite</h3><p>Extra space &amp; a view.</p><div class="price">$179 / night</div></div>
+        <div class="card"><div class="ico">&#127983;</div><h3>Presidential Suite</h3><p>Fit for royalty.</p><div class="price">$399 / night</div></div>
+      </div>
+      <div class="panel">
+        <div class="row">
+          <div><label>Your name</label><input id="bk-name" placeholder="Jane Guest"></div>
+          <div><label>Guests</label><select id="bk-guests"><option>1</option><option>2</option><option>3</option><option>4</option><option>5+</option></select></div>
+        </div>
+        <div class="row">
+          <div><label>Check-in date</label><input id="bk-in" type="date"></div>
+          <div><label>Check-out date</label><input id="bk-out" type="date"></div>
+        </div>
+        <label>Room type</label>
+        <select id="bk-room">
+          <option value="Standard Room|99">Standard Room — $99/night</option>
+          <option value="Deluxe Suite|179">Deluxe Suite — $179/night</option>
+          <option value="Presidential Suite|399">Presidential Suite — $399/night</option>
+        </select>
+        <button class="btn" onclick="book()">Confirm Booking</button>
+        <div id="bookConfirm" class="confirm"><div class="big">&#10003; Booking Confirmed!</div><div id="bookMsg"></div>
+          <button class="btn ghost" onclick="show('checkin',document.querySelectorAll('#guestView nav button')[2])">Now Check In &#8594;</button></div>
+      </div>
+    </section>
+
+    <section id="checkin" class="page">
+      <h2>Check In</h2><p class="sub">Welcome! Let's get you to your room</p>
+      <div class="panel">
+        <label>Full name</label><input id="ci-name" placeholder="Jane Guest">
+        <label>Room type</label>
+        <select id="ci-room"><option>Standard Room</option><option>Deluxe Suite</option><option>Presidential Suite</option></select>
+        <button class="btn" onclick="checkin()">Get My Key Card</button>
+        <div id="ciConfirm" class="confirm"><div class="big">&#10003; You're all checked in!</div><div>Here is your digital key card:</div>
+          <div class="keycard"><div class="chip" style="all:unset;position:absolute;right:18px;top:18px;width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#e6cf8b,#b8902f)"></div>
+            <div class="kc-crest">STARLIGHT GRAND &#9733; KEY CARD</div>
+            <div class="kc-name" id="kcName">Guest Name</div>
+            <div class="kc-room" id="kcType">Deluxe Suite</div>
+            <div class="kc-num" id="kcNum">ROOM 000</div></div>
+          <p style="font-size:13px;color:#777;margin-top:10px">A bellhop is on the way to help with your bags!</p></div>
+      </div>
+    </section>
+
+    <section id="service" class="page">
+      <h2>Room Service</h2><p class="sub">Delicious food, delivered to your door</p>
+      <label>Your name &amp; room</label><input id="rs-name" placeholder="Jane Guest, Room 204">
+      <div id="menu" style="margin-top:16px"></div>
+      <div class="cart"><span>Your order</span><span class="total" id="cartTotal">$0.00</span></div>
+      <button class="btn" onclick="orderFood()" style="width:100%">Place Order</button>
+      <div id="orderConfirm" class="confirm"><div class="big">&#10003; Order Placed!</div><div id="orderMsg"></div></div>
+    </section>
+
+    <section id="contact" class="page">
+      <h2>&#9993; Contact the Staff</h2><p class="sub">Need something? Send a message to any department!</p>
+      <div class="panel">
+        <label>Your name &amp; room</label><input id="em-name" placeholder="Jane Guest, Room 204">
+        <label>Who do you need?</label>
+        <select id="em-dept">
+          <option value="frontdesk">&#128231; Front Desk — questions, problems</option>
+          <option value="housekeeping">&#129529; Housekeeping — towels, cleaning</option>
+          <option value="concierge">&#128276; Concierge — fun things to do</option>
+          <option value="bellhop">&#129523; Bellhop — luggage help</option>
+        </select>
+        <label>Subject</label>
+        <input id="em-subject" placeholder="What do you need? (type here)">
+        <div class="qchips">
+          <button type="button" onclick="emFill('Extra towels please')">Towels</button>
+          <button type="button" onclick="emFill('More pillows')">Pillows</button>
+          <button type="button" onclick="emFill('Wake-up call request')">Wake-up call</button>
+          <button type="button" onclick="emFill(&quot;There's a spider in my room!&quot;)">Spider!</button>
+          <button type="button" onclick="emFill(&quot;What's fun to do here?&quot;)">What's fun?</button>
+          <button type="button" onclick="emFill('Compliment for the staff')">Compliment</button>
+        </div>
+        <label>Message</label>
+        <textarea id="em-body" placeholder="Type your message..."></textarea>
+        <button class="btn" onclick="emailDesk()">Send Message &#128231;</button>
+        <div id="emConfirm" class="confirm"><div class="big">&#10003; Message Sent!</div><div id="emMsg"></div></div>
+      </div>
+    </section>
+
+    <section id="messages" class="page">
+      <h2>&#128172; Messages from Staff</h2><p class="sub">Replies to your requests show up here</p>
+      <div id="gMessages"></div>
+      <div class="empty" id="gMsgEmpty">No messages yet. Order something or contact the staff, and their reply lands here! &#128231;</div>
+    </section>
+
+    <section id="help" class="page">
+      <h2>&#10067; Hotel Help Desk</h2><p class="sub">Tap any question to see the answer</p>
+      <div id="faq"></div>
+    </section>
+
+    <section id="trivia" class="page">
+      <h2>&#127922; Hotel Trivia</h2><p class="sub">Answer questions to earn Star Points!</p>
+      <div class="panel" id="triviaBox"></div>
+    </section>
+
+    <section id="reviews" class="page">
+      <h2>&#11088; Leave a Review</h2><p class="sub">How was your stay? Help us reach 5 stars!</p>
+      <div class="panel">
+        <label>Your name</label><input id="rv-name" placeholder="Jane Guest">
+        <label>Your rating</label>
+        <div id="starPick" class="starpick"></div>
+        <label>Comment</label><textarea id="rv-comment" placeholder="Tell us about your stay..."></textarea>
+        <button class="btn" onclick="submitReview()">Submit Review &#11088;</button>
+        <div id="rvConfirm" class="confirm"><div class="big">&#10003; Thanks for your review!</div><div id="rvMsg"></div></div>
+      </div>
+    </section>
+
+    <section id="shop" class="page">
+      <h2>&#127873; Star Points Shop</h2><p class="sub">Spend the points you win in Trivia!</p>
+      <div class="panel">
+        <div class="shop-bal">You have <b id="shopPoints">0</b> &#11088; Star Points</div>
+        <div id="shopList"></div>
+      </div>
+    </section>
+
+    <section id="wake" class="page">
+      <h2>&#9200; Wake-Up Call</h2><p class="sub">We'll ring your phone at the time you pick</p>
+      <div class="panel">
+        <label>Wake-up time</label><input id="wakeTime" type="time">
+        <button class="btn" onclick="setWake()">Set Wake-Up Call &#9200;</button>
+        <div id="wakeStatus" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section id="lost" class="page">
+      <h2>&#129528; Lost &amp; Found</h2><p class="sub">Lost something? Post it on the board!</p>
+      <div class="panel">
+        <label>What was lost or found?</label><input id="lostItem" placeholder="e.g. Brown teddy bear">
+        <label>Details</label><input id="lostNote" placeholder="e.g. left near the pool, named Mr. Buttons">
+        <button class="btn" onclick="postLost()">Post to Board &#128203;</button>
+      </div>
+      <div id="lostList" style="margin-top:16px"></div>
+    </section>
+
+    <section id="account" class="page">
+      <h2>&#128100; My Account</h2><p class="sub">Create your guest account so the staff knows you</p>
+      <div class="panel">
+        <label>Your name</label><input id="ac-name" placeholder="Jane Guest">
+        <label>Email (make one up!)</label><input id="ac-email" placeholder="jane@email.com">
+        <button class="btn" onclick="saveAccount()">Save My Account &#128100;</button>
+        <div id="ac-info" style="margin-top:14px"></div>
+      </div>
+    </section>
+
+    <section id="amenities" class="page">
+      <h2>Hotel Amenities</h2><p class="sub">Everything under one roof</p>
+      <div class="grid">
+        <div class="card"><div class="ico">&#127946;</div><h3>Rooftop Pool</h3><p>Open 6am–10pm. Heated year-round.</p></div>
+        <div class="card"><div class="ico">&#128692;</div><h3>The Grand Spa</h3><p>Massages, sauna, facials.</p></div>
+        <div class="card"><div class="ico">&#127947;</div><h3>Fitness Center</h3><p>24/7 modern gym.</p></div>
+        <div class="card"><div class="ico">&#127869;</div><h3>Restaurant</h3><p>Breakfast 7–10, Dinner 6–10.</p></div>
+        <div class="card"><div class="ico">&#127909;</div><h3>Movie Lounge</h3><p>Free popcorn, films at 8pm.</p></div>
+        <div class="card"><div class="ico">&#128664;</div><h3>Valet Parking</h3><p>We'll park your car.</p></div>
+        <div class="card"><div class="ico">&#128247;</div><h3>Free Wi-Fi</h3><p>StarlightGuest · welcome5star</p></div>
+        <div class="card"><div class="ico">&#128054;</div><h3>Pet Friendly</h3><p>Furry friends stay free.</p></div>
+      </div>
+    </section>
+  </main>
+  <footer>&#10022; <span id="footBrand">Starlight Grand Hotel</span> &#10022; 100 Luxury Lane &middot; Open 24 hours</footer>
+</div>
+
+<!-- ===== STAFF VIEW ===== -->
+<div id="staffView">
+  <div class="desk-head">
+    <div class="dh-row">
+      <div class="dh-left">
+        <h2 id="staffTitle">&#128231; Front Desk</h2>
+        <span class="pill">Code: <b id="deskCode"></b></span>
+        <span class="badge" id="unreadBadge" style="display:none">0 new</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap">
+        <span class="pill" id="ratingPill" style="display:none">&#11088; <span id="ratingVal">5.0</span></span>
+        <span class="tipjar">&#128176; Tips: <span id="tipJar">$0</span></span>
+        <span class="status"><span class="dot" id="connDot"></span><span id="connText">Connecting…</span></span>
+        <span class="roletag" style="position:static" onclick="goHome()">Switch role</span>
+      </div>
+    </div>
+    <div class="desk-toolbar">
+      <span class="toggle on" id="viewToggle" onclick="toggleView()">My tasks only</span>
+      <span class="toggle on" id="emailToggle" onclick="toggleEmails()">&#128231; Emails: ON</span>
+      <span class="toggle on xtra" id="surpriseToggle" onclick="toggleSurprise()">&#127881; Surprises: ON</span>
+      <span class="toggle" id="checkinToggle" onclick="toggleCheckin()" style="display:none">&#128272; Check in a guest</span>
+      <span class="toggle" id="composeToggle" onclick="toggleCompose()">&#9993; Message a coworker</span>
+      <span class="toggle xtra" id="guestsToggle" onclick="toggleGuests()">&#128101; Customers</span>
+      <span class="toggle xtra" id="leaderToggle" onclick="toggleLeader()">&#127942; Leaderboard</span>
+      <span class="toggle xtra" id="announceToggle" onclick="toggleAnnounce()" style="display:none">&#128226; Announce</span>
+      <span class="clearbtn" onclick="clearInbox()">&#128465; Clear</span>
+    </div>
+  </div>
+  <div class="desk-body">
+    <div id="composePanel" class="compose" style="display:none">
+      <div class="c-title">&#9993; Message a Coworker</div>
+      <div class="c-row">
+        <select id="cTo">
+          <option value="all">&#128226; Everyone</option>
+          <option value="frontdesk">&#128231; Front Desk</option>
+          <option value="bellhop">&#129523; Bellhop</option>
+          <option value="housekeeping">&#129529; Housekeeping</option>
+          <option value="concierge">&#128276; Concierge</option>
+          <option value="manager">&#128188; Manager</option>
+        </select>
+        <input id="cRoom" placeholder="Room # (e.g. 204)">
+      </div>
+      <textarea id="cMsg" placeholder="Type your message here..." style="margin-top:10px;min-height:70px"></textarea>
+      <div class="qmsgs">
+        <button type="button" onclick="quickFill('New guest is staying in this room!')">New guest</button>
+        <button type="button" onclick="quickFill('Please bring fresh towels')">Towels</button>
+        <button type="button" onclick="quickFill('Please clean this room')">Clean room</button>
+        <button type="button" onclick="quickFill('Deliver room service here')">Deliver food</button>
+        <button type="button" onclick="quickFill('VIP guest — be extra nice!')">VIP!</button>
+        <button type="button" onclick="quickFill('Please come to the front desk')">Come to desk</button>
+      </div>
+      <button class="btn" onclick="composeSend()" style="width:100%">Send Message &#128233;</button>
+    </div>
+    <div id="checkinPanel" class="compose" style="display:none">
+      <div class="c-title">&#128272; Check In a Guest</div>
+      <label>Guest name</label>
+      <input id="ckName" placeholder="e.g. Jane Smith">
+      <div class="c-row" style="margin-top:6px">
+        <div><label>Room number</label><input id="ckRoom" placeholder="e.g. 204"></div>
+        <div><label>Room type</label><select id="ckType" onchange="updateCkExtra()"><option>Standard Room</option><option>Deluxe Suite</option><option>Presidential Suite</option></select></div>
+      </div>
+      <label>Account email (if they have one)</label>
+      <input id="ckAcct" placeholder="e.g. jane@email.com — leave blank for walk-in">
+      <div class="c-row" style="margin-top:6px">
+        <div><label>How many nights?</label><input id="ckNights" type="number" min="1" value="1"></div>
+        <div><label>Breakfast included?</label><select id="ckBfast"><option>No</option><option>Yes</option></select></div>
+      </div>
+      <div class="c-row" style="margin-top:6px">
+        <div><label>Smoking?</label><select id="ckSmoke"><option>Non-smoking</option><option>Smoking</option></select></div>
+        <div><label id="ckExtraLabel">Need a wake-up call? (what time)</label><input id="ckExtraVal" placeholder="answer"></div>
+      </div>
+      <label style="display:flex;align-items:center;gap:8px;cursor:pointer"><input type="checkbox" id="ckPet" onchange="togglePet()" style="width:auto;margin:0">Traveling with a pet?</label>
+      <div id="ckPetWrap" style="display:none"><label>Pet's name</label><input id="ckPetName" placeholder="e.g. Rex"></div>
+      <label>Special requests</label>
+      <input id="ckReq" placeholder="e.g. extra pillows, high floor...">
+      <button class="btn" onclick="deskCheckin()" style="width:100%">Check In &amp; Make Key Card &#128273;</button>
+      <div id="ckResult"></div>
+    </div>
+    <div id="guestsPanel" class="compose" style="display:none">
+      <div class="c-title">&#128101; Customers &amp; Accounts</div>
+      <div id="guestsList"></div>
+    </div>
+    <div id="leaderPanel" class="compose" style="display:none">
+      <div class="c-title">&#127942; Tips Leaderboard</div>
+      <div id="leaderList"></div>
+    </div>
+    <div id="announcePanel" class="compose" style="display:none">
+      <div class="c-title">&#128226; Announcement to Everyone</div>
+      <textarea id="anMsg" placeholder="e.g. Pool party at 3pm in the lobby!"></textarea>
+      <button class="btn" onclick="sendAnnounce()" style="width:100%">Broadcast to All &#128226;</button>
+    </div>
+    <div id="inbox"></div>
+    <div class="empty" id="deskEmpty">Nothing yet. Tasks for your department land here — plus surprise happenings! Other staff can also send you jobs. &#128276;</div>
+  </div>
+</div>
+
+<div id="rotTimer" class="rot">
+  <span class="rot-label">&#9201; Switch in</span>
+  <span class="rot-clock" id="rotClock">12:00</span>
+  <button class="rot-btn" id="rotStart" onclick="rotToggle()">&#9654;</button>
+  <button class="rot-btn" onclick="rotAdj(-1)">&minus;</button>
+  <button class="rot-btn" onclick="rotAdj(1)">+</button>
+  <button class="rot-btn" onclick="rotReset()" title="reset">&#8635;</button>
+</div>
+
+<div id="toast"></div>
+
+<script>
+  /* ===== EASY TO CHANGE: hotel name ===== */
+  var HOTEL_NAME="Starlight Grand Hotel";
+  ["rsBrand","brandName","footBrand"].forEach(function(id){document.getElementById(id).textContent=HOTEL_NAME});
+  document.title=HOTEL_NAME;
+
+  var ROLES={
+    frontdesk:{name:'Front Desk',emoji:'&#128231;'},
+    bellhop:{name:'Bellhop',emoji:'&#129523;'},
+    housekeeping:{name:'Housekeeping',emoji:'&#129529;'},
+    concierge:{name:'Concierge',emoji:'&#128276;'},
+    manager:{name:'Manager',emoji:'&#128188;'}
+  };
+
+  function randCode(){var c="ABCDEFGHJKLMNPQRSTUVWXYZ23456789",s="";for(var i=0;i<4;i++)s+=c[Math.floor(Math.random()*c.length)];return s;}
+  var saved=(window.localStorage&&localStorage.getItem('hotelCode'))||"";
+  document.getElementById('codeInput').value=saved||randCode();
+
+  var CODE="",myRole="",es=null,surpriseOn=true,surpriseTimer=null,showAll=false,emailsOn=true;
+  var SIMPLE=false;
+  var GUESTID="",gMsgs=[],gUnread=0,myReg=null,myRoom="",myRoomType="";
+  function topic(){return "starlighthotel-"+CODE.toLowerCase();}
+
+  function toggleSimple(){SIMPLE=!SIMPLE;var b=document.getElementById('simpleToggle');b.classList.toggle('on',SIMPLE);b.innerHTML=SIMPLE?'&#10024; Simple Mode: ON':'&#10024; Simple Mode: OFF';}
+  function applySimpleUI(){document.body.classList.toggle('simple',SIMPLE);}
+  function enter(role){
+    CODE=(document.getElementById('codeInput').value||"").toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,6);
+    if(CODE.length<3){alert("Please enter a hotel code of at least 3 letters/numbers.");return;}
+    try{localStorage.setItem('hotelCode',CODE);}catch(e){}
+    myRole=role;
+    document.getElementById('roleScreen').style.display='none';
+    document.getElementById('codeShow').textContent=CODE;
+    document.getElementById('deskCode').textContent=CODE;
+    if(role==='guest'){GUESTID='g'+Math.random().toString(36).slice(2,8);document.getElementById('guestView').style.display='block';subscribeGuest();showTimer();applySimpleUI();return;}
+    // staff
+    document.getElementById('staffView').style.display='block';
+    document.getElementById('staffTitle').innerHTML=ROLES[role].emoji+' '+ROLES[role].name;
+    showAll=(role==='manager');
+    document.getElementById('checkinToggle').style.display=(role==='frontdesk'||role==='manager')?'inline-block':'none';
+    document.getElementById('announceToggle').style.display=(role==='manager'||role==='frontdesk')?'inline-block':'none';
+    setTimeout(function(){publish({type:'rosterreq'});},1500);
+    var vt=document.getElementById('viewToggle');
+    if(role==='manager'){vt.style.display='none';} else {vt.className='toggle on';vt.textContent='My tasks only';}
+    if('Notification' in window && Notification.permission==='default'){try{Notification.requestPermission();}catch(e){}}
+    subscribe();
+    addMail({type:'event',dept:role,from:'Hotel Manager',emoji:'&#127918;',subject:'Welcome to your shift, '+ROLES[role].name+'!',body:WELCOME[role],unread:false});
+    startSurprises();
+    showTimer();
+    applySimpleUI();
+  }
+  var WELCOME={
+    frontdesk:'You run the front desk! Bookings, check-ins and guest messages arrive here. Send jobs to other staff using the buttons, and reply to guests to earn tips.',
+    bellhop:'You carry the bags! When guests check in or order food, you get delivery jobs here. Be fast — bellhops get the best tips!',
+    housekeeping:'You keep rooms spotless! Cleaning requests, spiders, and towel jobs come to you. Front desk may also send you tasks.',
+    concierge:'You know all the fun stuff! Guests will ask you what to do, where to eat, and how to have a great time. Give them great tips!',
+    manager:'You are the boss! You can see EVERY department\'s messages and send jobs to anyone. Keep the whole hotel running smoothly.'
+  };
+
+  function goHome(){
+    if(es){es.close();es=null;}
+    if(surpriseTimer){clearTimeout(surpriseTimer);surpriseTimer=null;}
+    hideTimer();
+    mails=[];
+    document.getElementById('guestView').style.display='none';
+    document.getElementById('staffView').style.display='none';
+    document.getElementById('roleScreen').style.display='flex';
+    document.getElementById('codeInput').value=CODE||randCode();
+  }
+
+  /* publish (guest + staff) */
+  function publish(p){p.time=Date.now();if(!p.key)p.key='k'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);try{fetch("https://ntfy.sh/"+topic(),{method:"POST",body:JSON.stringify(p)}).catch(function(){});}catch(e){}}
+  /* subscribe (staff) */
+  function subscribe(){
+    setConn(false,"Connecting…");
+    es=new EventSource("https://ntfy.sh/"+topic()+"/sse");
+    es.onopen=function(){setConn(true,"Live");};
+    es.onerror=function(){setConn(false,"Reconnecting…");};
+    es.onmessage=function(ev){try{var d=JSON.parse(ev.data);if(d.event!=="message")return;var p=JSON.parse(d.message);
+      if(p.type==='reply')return;
+      if(p.type==='tip'){updateLeader(p);return;}
+      if(p.type==='guest'||p.type==='guestout'){upsertGuest(p);return;}
+      if(p.type==='handled'){markHandledByKey(p.key,p.by);return;}
+      if(p.type==='lost'||p.type==='lostclaim'){handleLost(p);if(p.type==='lost')toast('Lost &amp; Found','New: '+p.item);return;}
+      if(p.type==='review')updateRating(p);
+      addMail(p);
+    }catch(e){}};
+  }
+  function setConn(on,txt){document.getElementById('connDot').className='dot'+(on?' on':'');document.getElementById('connText').textContent=txt;}
+
+  /* ===== INBOX (data-driven) ===== */
+  var mails=[],tips=0,mid=0;
+  var META={order:{from:'Room Service',emoji:'&#127869;'},booking:{from:'Reservations',emoji:'&#128197;'},checkin:{from:'Check-In',emoji:'&#128272;'},email:{from:'Guest',emoji:'&#129489;'},event:{from:'Hotel',emoji:'&#127976;'},task:{from:'Staff',emoji:'&#128203;'},review:{from:'Guest Review',emoji:'&#11088;'},announce:{from:'Announcement',emoji:'&#128226;'}};
+  var CHIPLABEL={order:'order',booking:'booking',checkin:'check-in',email:'message',event:'news',task:'job',review:'review',announce:'news'};
+  function esc(s){return (s+'').replace(/[&<>]/g,function(c){return c=='&'?'&amp;':c=='<'?'&lt;':'&gt;';});}
+  function relevant(m){return myRole==='manager'||showAll||m.dept===myRole||m.dept==='all';}
+
+  function addMail(p){
+    if(!emailsOn&&!(p.unread===false))return; // Do Not Disturb: ignore incoming when emails are off
+    var meta=META[p.type]||META.event;
+    var m={id:'m'+(mid++),type:p.type||'event',dept:p.dept||'all',from:p.from||meta.from,emoji:p.emoji||meta.emoji,
+      subject:p.subject||p.title||'New message',body:p.body||p.detail||'',time:p.time||Date.now(),
+      guestId:p.guestId||'',guestName:p.guestName||'',key:p.key||'',handledBy:'',
+      unread:(p.unread===false)?false:true,handled:false,open:false,fresh:true};
+    mails.unshift(m);
+    var isRel=relevant(m);
+    if(isRel&&m.unread){toast(m.from,m.subject);notify(m.from,m.subject+' — '+m.body);}
+    setTimeout(function(){m.fresh=false;renderInbox();},6000);
+    renderInbox();
+  }
+
+  function renderInbox(){
+    var html='',shown=0;
+    var others=['frontdesk','bellhop','housekeeping','concierge','manager'];
+    mails.forEach(function(m){
+      if(!relevant(m))return; shown++;
+      var time=new Date(m.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+      var cls='mail'+(m.unread?'':' read')+(m.open?' open':'')+(m.handled?' handled':'')+(m.fresh&&m.unread?' fresh':'');
+      var asg='';
+      others.forEach(function(r){ if(r!==myRole){ asg+='<button onclick="assign(\''+m.id+'\',\''+r+'\')">'+stripEmoji(ROLES[r].name)+'</button>'; }});
+      html+='<div class="mail '+cls+'" >'+
+        '<div class="mail-row" onclick="openMail(\''+m.id+'\')">'+
+          '<div class="mail-av">'+m.emoji+'</div>'+
+          '<div class="mail-mid"><div class="mail-from">'+esc(m.from)+' <span class="chip '+m.type+'">'+CHIPLABEL[m.type]+'</span></div>'+
+          '<div class="mail-subj">'+esc(m.subject)+'</div><div class="mail-snip">'+esc(m.body)+'</div></div>'+
+          '<div class="mail-right"><div class="mail-time">'+time+'</div><div class="unread-dot"></div></div>'+
+        '</div>'+
+        '<div class="mail-body"><p>'+esc(m.body)+'</p>'+
+          '<div class="grp">Reply to guest (earns a tip)</div>'+
+          '<div class="replyrow"><input id="rin_'+m.id+'" placeholder="Type your reply..." value="'+esc(m.draft||'').replace(/"/g,'&quot;')+'" oninput="setDraft(\''+m.id+'\',this.value)"><button onclick="replyCustom(\''+m.id+'\')">Send</button></div>'+
+          '<div class="replies">'+
+            '<button onclick="reply(\''+m.id+'\',\'On my way!\')">On my way! &#127939;</button>'+
+            '<button onclick="reply(\''+m.id+'\',\'Right away!\')">Right away! &#9989;</button>'+
+            '<button onclick="reply(\''+m.id+'\',\'All taken care of!\')">All done! &#10024;</button>'+
+            '<button onclick="reply(\''+m.id+'\',\'Free treat for you!\')">Free treat! &#127856;</button>'+
+          '</div>'+
+          '<div class="grp">Send this job to another staff member</div>'+
+          '<div class="assign">'+asg+'</div>'+
+          '<div class="handled-note">&#10003; '+(m.handledBy?('Handled by '+esc(m.handledBy)):'Handled — nice work!')+'</div>'+
+        '</div></div>';
+    });
+    document.getElementById('inbox').innerHTML=html;
+    var co=document.getElementById('composePanel');
+    var composeOpen=co&&co.style.display!=='none';
+    document.getElementById('deskEmpty').style.display=(composeOpen||shown)?'none':'block';
+    updateBadge();
+  }
+  function stripEmoji(s){return s;}
+  function find(id){for(var i=0;i<mails.length;i++)if(mails[i].id===id)return mails[i];return null;}
+  function markHandledByKey(key,by){if(!key)return;for(var i=0;i<mails.length;i++){if(mails[i].key===key){if(!mails[i].handled){mails[i].handled=true;mails[i].handledBy=by||'a coworker';renderInbox();}return;}}}
+
+  function openMail(id){var m=find(id);if(!m)return;if(m.unread)m.unread=false;m.fresh=false;m.open=!m.open;renderInbox();}
+  function setDraft(id,v){var m=find(id);if(m)m.draft=v;}
+  function replyCustom(id){var m=find(id);var v=(m&&m.draft)?m.draft.trim():'';if(!v){alert('Type a reply first!');return;}m.draft='';reply(id,v);}
+  function reply(id,txt){var m=find(id);if(!m||m.handled)return;m.handled=true;var tip=Math.floor(1+Math.random()*15);tips+=tip;document.getElementById('tipJar').textContent='$'+tips;
+    var rn=ROLES[myRole]?ROLES[myRole].name:'Staff';
+    if(m.guestId){publish({type:'reply',to:m.guestId,from:rn,subject:'Re: '+m.subject,body:txt});}
+    leaderboard[myRole]={name:rn,total:tips};publish({type:'tip',role:myRole,name:rn,total:tips});
+    m.handledBy=rn;if(m.key)publish({type:'handled',key:m.key,by:rn});
+    toast('You replied: "'+txt+'"',(m.guestId?'Guest notified! ':'')+'+ $'+tip+' tip! &#128176;');cha_ching();renderInbox();}
+  function assign(id,role){var m=find(id);if(!m||m.handled)return;m.handled=true;var rn=ROLES[myRole]?ROLES[myRole].name:'Staff';m.handledBy=rn;publish({type:'task',dept:role,guestId:m.guestId,guestName:m.guestName,from:rn,subject:m.subject,body:m.body+'  (sent by '+rn+')'});if(m.key)publish({type:'handled',key:m.key,by:rn});toast('Sent to '+ROLES[role].name,'They got the job! &#128233;');renderInbox();}
+
+  var PANELS={composePanel:'composeToggle',checkinPanel:'checkinToggle',guestsPanel:'guestsToggle',leaderPanel:'leaderToggle',announcePanel:'announceToggle'};
+  function openPanel(id){
+    var p=document.getElementById(id),isOpen=p.style.display!=='none';
+    for(var k in PANELS){document.getElementById(k).style.display='none';var t=document.getElementById(PANELS[k]);if(t)t.classList.remove('on');}
+    if(isOpen){document.getElementById('inbox').style.display='';renderInbox();}
+    else{p.style.display='block';document.getElementById('inbox').style.display='none';document.getElementById('deskEmpty').style.display='none';var tt=document.getElementById(PANELS[id]);if(tt)tt.classList.add('on');}
+  }
+  function toggleCompose(){openPanel('composePanel');}
+  function toggleCheckin(){openPanel('checkinPanel');}
+  function toggleLeader(){renderLeader();openPanel('leaderPanel');}
+  function toggleAnnounce(){openPanel('announcePanel');}
+  function toggleGuests(){renderGuests();openPanel('guestsPanel');}
+
+  /* customer / account directory */
+  var guests=[];
+  function upsertGuest(p){
+    if(p.type==='guestout'){guests.forEach(function(g){if(g.guestId===p.guestId)g.status='out';});}
+    else{var ex=null;guests.forEach(function(g){if(g.guestId===p.guestId)ex=g;});
+      if(ex){ex.name=p.name||ex.name;ex.room=p.room||ex.room;ex.acct=p.acct||ex.acct;ex.rtype=p.rtype||ex.rtype;ex.status=p.status||'staying';}
+      else guests.unshift({guestId:p.guestId,name:p.name||'Guest',room:p.room||'',acct:p.acct||'',rtype:p.rtype||'',status:p.status||'staying'});}
+    if(document.getElementById('guestsPanel').style.display!=='none')renderGuests();
+  }
+  function renderGuests(){
+    var el=document.getElementById('guestsList');if(!el)return;
+    if(!guests.length){el.innerHTML='<p>No customers yet. They show up here when guests check in or make an account.</p>';return;}
+    var h='';guests.forEach(function(g){
+      h+='<div class="cust'+(g.status==='out'?' out':'')+'"><div class="cust-top"><h4>'+esc(g.name)+'</h4>'+(g.room?'<span class="cust-room">Room '+esc(g.room)+'</span>':'')+'</div>'+
+        '<div class="cust-acct">'+(g.acct?('&#9993; '+esc(g.acct)):'Walk-in')+(g.rtype?(' &middot; '+esc(g.rtype)):'')+(g.status==='out'?' &middot; checked out':'')+'</div>'+
+        '<div class="cust-btns"><button onclick="msgCustomer(\''+g.guestId+'\',\''+esc(g.name).replace(/\x27/g,"")+'\')">&#9993; Message</button>'+
+        (g.status==='out'?'':'<button class="out" onclick="checkoutCustomer(\''+g.guestId+'\')">Check out</button>')+'</div></div>';
+    });
+    el.innerHTML=h;
+  }
+  function msgCustomer(id,name){
+    var t=prompt('Message to '+name+':');if(!t)return;
+    publish({type:'reply',to:id,from:(ROLES[myRole]?ROLES[myRole].name:'Staff'),subject:'Message from the hotel',body:t});
+    toast('Message sent to '+name,t);
+  }
+  function checkoutCustomer(id){
+    publish({type:'guestout',guestId:id});
+    guests.forEach(function(g){if(g.guestId===id)g.status='out';});renderGuests();
+    toast('Checked out','Customer checked out &#10003;');
+  }
+
+  /* leaderboard */
+  var leaderboard={};
+  function updateLeader(p){leaderboard[p.role]={name:p.name||p.role,total:p.total};if(document.getElementById('leaderPanel').style.display!=='none')renderLeader();}
+  function renderLeader(){
+    var arr=[];for(var r in leaderboard)arr.push(leaderboard[r]);
+    arr.sort(function(a,b){return b.total-a.total;});
+    var h='';
+    if(!arr.length)h='<p>No tips earned yet. Help guests to climb the leaderboard!</p>';
+    else arr.forEach(function(e,i){var medal=i==0?'&#129351;':i==1?'&#129352;':i==2?'&#129353;':'&nbsp;&nbsp;&nbsp;';h+='<div class="lead-row"><span>'+medal+' '+esc(e.name)+'</span><span class="lead-amt">$'+e.total+'</span></div>';});
+    var el=document.getElementById('leaderList');if(el)el.innerHTML=h;
+  }
+
+  /* hotel star rating */
+  var rvSum=0,rvCount=0;
+  function updateRating(p){rvSum+=Number(p.stars)||0;rvCount++;document.getElementById('ratingPill').style.display='inline-block';document.getElementById('ratingVal').textContent=(rvSum/rvCount).toFixed(1);}
+
+  /* announcements (staff side) */
+  function sendAnnounce(){
+    var msg=val('anMsg');if(!msg){alert('Type an announcement first!');return;}
+    publish({type:'announce',dept:'all',from:(ROLES[myRole]?ROLES[myRole].name:'Manager')+' (Announcement)',subject:'&#128226; '+msg,body:msg});
+    toast('Announcement sent!',msg);document.getElementById('anMsg').value='';toggleAnnounce();
+  }
+  function updateCkExtra(){
+    var t=val('ckType'),lab=document.getElementById('ckExtraLabel');
+    if(t==='Presidential Suite')lab.textContent='Would you like a personal butler? (yes/no)';
+    else if(t==='Deluxe Suite')lab.textContent='Want a room with a view? (yes/no)';
+    else lab.textContent='Need a wake-up call? (what time)';
+  }
+  function togglePet(){document.getElementById('ckPetWrap').style.display=document.getElementById('ckPet').checked?'block':'none';}
+
+  function deskCheckin(){
+    var name=val('ckName'),room=val('ckRoom'),type=val('ckType'),acct=val('ckAcct');
+    if(!name){alert('Enter the guest name first!');return;}
+    if(!room){var f=type=='Presidential Suite'?9:type=='Deluxe Suite'?5:2;room=String(f*100+Math.floor(1+Math.random()*40));}
+    var nights=val('ckNights')||'1',bfast=val('ckBfast'),smoke=val('ckSmoke'),extra=val('ckExtraVal'),req=val('ckReq');
+    var pet=document.getElementById('ckPet').checked?(val('ckPetName')||'a pet'):'';
+    var extraLab=document.getElementById('ckExtraLabel').textContent.replace(/\s*\(.*\)/,'');
+    var parts=[type,nights+' night(s)',smoke,'Breakfast: '+bfast];
+    if(pet)parts.push('Pet: '+pet);
+    if(extra)parts.push(extraLab+': '+extra);
+    if(req)parts.push('Requests: '+req);
+    parts.push(acct?('Account: '+acct):'Walk-in');
+    var details=parts.join(' &middot; ');
+    document.getElementById('ckResult').innerHTML=
+      '<div class="keycard" style="margin-top:16px"><div class="chip" style="position:absolute;right:18px;top:18px;width:34px;height:26px;border-radius:5px;background:linear-gradient(135deg,#e6cf8b,#b8902f)"></div>'+
+      '<div class="kc-crest">'+HOTEL_NAME.toUpperCase()+' &#9733; KEY CARD</div>'+
+      '<div class="kc-name">'+esc(name)+'</div>'+
+      '<div class="kc-room">'+esc(type)+(acct?(' &middot; '+esc(acct)):' &middot; Walk-in')+'</div>'+
+      '<div class="kc-num">ROOM '+esc(room)+'</div></div>'+
+      '<p style="margin-top:10px;color:#555;font-size:14px">'+details+'</p>'+
+      '<p style="color:var(--ok);font-weight:600;margin-top:6px">&#10003; Checked in! Hand them their key card. The team has been notified.</p>';
+    publish({type:'guest',guestId:'d'+Date.now(),name:name,acct:acct,room:room,rtype:type,status:'staying'});
+    publish({type:'task',dept:'all',from:'Front Desk',subject:'New guest: '+name+' in Room '+room,body:details+'. Please make them feel welcome!'});
+    publish({type:'task',dept:'bellhop',from:'Front Desk',subject:'Carry bags to Room '+room,body:name+' just checked in to the '+type+'. Help with their luggage!'});
+    if(pet)publish({type:'task',dept:'housekeeping',from:'Front Desk',subject:'Pet bed for Room '+room,body:'Bring a comfy pet bed for '+pet+' in Room '+room+'!'});
+    toast('Checked in '+name,'Room '+room+' &middot; team notified! &#128273;');
+    document.getElementById('ckName').value='';document.getElementById('ckRoom').value='';document.getElementById('ckAcct').value='';
+    document.getElementById('ckExtraVal').value='';document.getElementById('ckReq').value='';
+    document.getElementById('ckPet').checked=false;togglePet();document.getElementById('ckPetName').value='';
+  }
+  function quickFill(t){document.getElementById('cMsg').value=t;}
+  function composeSend(){
+    var to=val('cTo'),room=val('cRoom'),msg=val('cMsg');
+    if(!msg){alert('Type a message first!');return;}
+    var toName=(to==='all')?'Everyone':(ROLES[to]?ROLES[to].name:'Staff');
+    var fromName=ROLES[myRole]?ROLES[myRole].name:'Staff';
+    var subj=(room?('Room '+room+': '):'')+msg;
+    publish({type:'task',dept:to,from:fromName,subject:subj,body:msg+(room?(' (Room '+room+')'):'')+' — from '+fromName});
+    toast('Sent to '+toName,subj);
+    document.getElementById('cRoom').value='';document.getElementById('cMsg').value='';
+    toggleCompose();
+  }
+  function updateBadge(){var n=0;mails.forEach(function(m){if(relevant(m)&&m.unread)n++;});var b=document.getElementById('unreadBadge');if(n>0){b.style.display='inline-block';b.textContent=n+' new';}else b.style.display='none';}
+  function clearInbox(){mails=[];renderInbox();}
+  function toggleView(){if(myRole==='manager')return;showAll=!showAll;var t=document.getElementById('viewToggle');t.className='toggle'+(showAll?'':' on');t.textContent=showAll?'Showing ALL':'My tasks only';renderInbox();}
+
+  /* ===== SURPRISES per role ===== */
+  var SURPRISES={
+    frontdesk:[
+      {from:'VIP Services',emoji:'&#128081;',subject:'A celebrity just arrived!',body:'They checked in under a fake name and want 50 pillows and only blue candy.'},
+      {from:'Reservations',emoji:'&#128197;',subject:'Two rooms are double-booked!',body:'Room 305 has two guests who both think it is theirs. Fix it fast!'},
+      {from:'Front Door',emoji:'&#128656;',subject:'A tour bus pulled up',body:'40 guests are walking in RIGHT NOW. Busy minutes ahead!'},
+      {from:'TripStar',emoji:'&#11088;',subject:'You got a 5-star review!',body:'"The front desk was AMAZING." Great work!'},
+      {from:'Room 410',emoji:'&#128274;',subject:'A guest is locked out',body:'Their key card stopped working. They are waiting in the hallway.'}
+    ],
+    bellhop:[
+      {from:'Lobby',emoji:'&#129523;',subject:'A guest has SEVEN suitcases',body:'And one is full of bricks (rocks collection). Good luck!'},
+      {from:'Guest in 207',emoji:'&#128176;',subject:'Big tip for you!',body:'A happy guest left you a $10 tip for fast service.'},
+      {from:'Hallway',emoji:'&#128668;',subject:'Runaway luggage cart!',body:'A cart rolled down the ramp by itself. Go catch it!'},
+      {from:'Valet',emoji:'&#128663;',subject:'Bring car around for Room 600',body:'The Presidential Suite guest is checking out. Fetch their fancy car.'},
+      {from:'Lost & Found',emoji:'&#129528;',subject:'You found a teddy bear',body:'It says Mr. Buttons. A little kid will be SO happy. Return it!'}
+    ],
+    housekeeping:[
+      {from:'Room 204',emoji:'&#128375;',subject:'SPIDER in the bathroom!',body:'The guest is standing on the bed. Please rescue them (and the spider).'},
+      {from:'Room 118',emoji:'&#129529;',subject:'Super messy room',body:'A pillow fight happened. Feathers everywhere. Time to tidy up!'},
+      {from:'Room 309',emoji:'&#128091;',subject:'Towel swan request',body:'A guest wants their towels folded into animals. Show off your skills!'},
+      {from:'Minibar',emoji:'&#127870;',subject:'Restock needed',body:'Room 512 ate ALL the snacks. Refill the minibar.'},
+      {from:'Room 415',emoji:'&#128241;',subject:'Found a lost phone',body:'It was under the pillow. Better get it to the front desk!'}
+    ],
+    concierge:[
+      {from:'Guest in 220',emoji:'&#127869;',subject:'Where should we eat dinner?',body:'A family wants a fun restaurant recommendation. What do you suggest?'},
+      {from:'Guest in 333',emoji:'&#127909;',subject:'What is there to do tonight?',body:'They are bored! Suggest something fun around the hotel.'},
+      {from:'Front Desk',emoji:'&#128661;',subject:'A guest needs a taxi',body:'Room 101 has a flight to catch. Arrange a ride!'},
+      {from:'Guest in 808',emoji:'&#127915;',subject:'Tickets to the big game?',body:'A guest is hoping you can get them seats. Work your magic!'},
+      {from:'Weather',emoji:'&#9728;',subject:'Sunny day tip',body:'Perfect pool weather! Maybe suggest the rooftop pool to guests.'}
+    ],
+    manager:[
+      {from:'Head Office',emoji:'&#128188;',subject:'Surprise inspection tomorrow!',body:'Make sure every department is ready. The big boss is visiting.'},
+      {from:'Accounting',emoji:'&#128176;',subject:'Great month — bonus time!',body:'The hotel is doing amazing. Decide who gets Employee of the Day.'},
+      {from:'News Crew',emoji:'&#128247;',subject:'TV wants to film the hotel',body:'A camera crew is coming to show off your beautiful hotel!'},
+      {from:'Guest Relations',emoji:'&#9999;',subject:'A guest wrote a thank-you letter',body:'They loved their stay. Share it with the team!'},
+      {from:'Staff Room',emoji:'&#127869;',subject:'Pizza party for the team?',body:'Everyone worked hard. Maybe time for a staff treat!'}
+    ]
+  };
+  function toggleSurprise(){
+    surpriseOn=!surpriseOn;var t=document.getElementById('surpriseToggle');
+    t.className='toggle'+(surpriseOn?' on':'');t.innerHTML=surpriseOn?'&#127881; Surprises: ON':'&#127881; Surprises: OFF';
+    if(surpriseOn)startSurprises();else if(surpriseTimer){clearTimeout(surpriseTimer);surpriseTimer=null;}
+  }
+  function toggleEmails(){
+    emailsOn=!emailsOn;var t=document.getElementById('emailToggle');
+    t.className='toggle'+(emailsOn?' on':'');t.innerHTML=emailsOn?'&#128231; Emails: ON':'&#128231; Emails: OFF';
+    toast(emailsOn?'Emails ON':'Do Not Disturb',emailsOn?'You will get new messages again.':'New messages are paused. &#128164;');
+  }
+  function startSurprises(){
+    if(SIMPLE)return;
+    if(surpriseTimer)clearTimeout(surpriseTimer);
+    var delay=14000+Math.random()*20000;
+    surpriseTimer=setTimeout(function(){
+      if(surpriseOn&&myRole&&myRole!=='guest'){
+        var pool=SURPRISES[myRole]||SURPRISES.frontdesk;
+        var s=pool[Math.floor(Math.random()*pool.length)];
+        addMail({type:'event',dept:myRole,from:s.from,emoji:s.emoji,subject:s.subject,body:s.body});
+      }
+      startSurprises();
+    },delay);
+  }
+
+  /* ===== sounds + popups ===== */
+  function chime(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[880,1175].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);var t=a.currentTime+i*0.16;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.3,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.25);o.start(t);o.stop(t+0.26);});}catch(e){}}
+  function cha_ching(){try{var a=new (window.AudioContext||window.webkitAudioContext)();[1318,1760,2093].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(a.destination);var t=a.currentTime+i*0.08;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.25,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.2);o.start(t);o.stop(t+0.21);});}catch(e){}}
+  var toastTimer;
+  function toast(title,sub){var el=document.getElementById('toast');el.innerHTML='&#128276; <b>'+esc(title)+'</b><br>'+sub;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(function(){el.classList.remove('show');},4000);}
+  function notify(title,body){try{if('Notification' in window && Notification.permission==='granted')new Notification(title,{body:body});}catch(e){}}
+
+  /* ===== role rotation timer ===== */
+  var rotMin=12,rotSec=12*60,rotRun=false,rotInt=null;
+  function rotFmt(s){var m=Math.floor(s/60),x=s%60;return m+':'+(x<10?'0':'')+x;}
+  function rotRender(){var c=document.getElementById('rotClock');if(c)c.textContent=rotFmt(rotSec);}
+  function showTimer(){document.getElementById('rotTimer').classList.add('show');rotRender();}
+  function hideTimer(){document.getElementById('rotTimer').classList.remove('show');rotPause();}
+  function rotToggle(){if(rotRun)rotPause();else rotStart();}
+  function rotStart(){if(rotRun)return;rotRun=true;document.getElementById('rotStart').innerHTML='&#10073;&#10073;';
+    rotInt=setInterval(function(){rotSec--;if(rotSec<=0){rotDing();rotSec=rotMin*60;}rotRender();},1000);}
+  function rotPause(){rotRun=false;var b=document.getElementById('rotStart');if(b)b.innerHTML='&#9654;';if(rotInt){clearInterval(rotInt);rotInt=null;}}
+  function rotReset(){rotSec=rotMin*60;rotRender();}
+  function rotAdj(d){rotMin=Math.max(1,Math.min(60,rotMin+d));if(!rotRun)rotSec=rotMin*60;rotRender();}
+  function rotDing(){
+    try{var a=new (window.AudioContext||window.webkitAudioContext)();[1047,1319,1568,2093,1568,2093].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);var t=a.currentTime+i*0.18;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.35,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+0.5);o.start(t);o.stop(t+0.52);});}catch(e){}
+    var el=document.getElementById('rotTimer');el.classList.remove('flash');void el.offsetWidth;el.classList.add('flash');
+    toast('Time to switch roles!','&#128260; Everyone rotate to the next job!');
+    try{if('Notification' in window && Notification.permission==='granted')new Notification('Time to switch roles!',{body:'Everyone rotate to the next job!'});}catch(e){}
+  }
+
+  /* ===== guest actions ===== */
+  function show(id,btn){document.querySelectorAll('#guestView .page').forEach(function(p){p.classList.remove('active')});document.getElementById(id).classList.add('active');document.querySelectorAll('#guestView nav button').forEach(function(b){b.classList.remove('active')});if(btn)btn.classList.add('active');if(id==='messages'){gUnread=0;updateGMsgBadge();}window.scrollTo({top:0,behavior:'smooth'});}
+
+  /* ===== guest receives staff replies ===== */
+  function subscribeGuest(){
+    if('Notification' in window && Notification.permission==='default'){try{Notification.requestPermission();}catch(e){}}
+    if(es){es.close();}
+    es=new EventSource("https://ntfy.sh/"+topic()+"/sse");
+    es.onmessage=function(ev){try{var d=JSON.parse(ev.data);if(d.event!=="message")return;var p=JSON.parse(d.message);
+      if(p.type==='reply'&&(p.to===GUESTID||p.to==='all'))guestReply(p);
+      else if(p.type==='announce'){guestReply({from:'&#128226; '+p.from,body:p.body,time:p.time});}
+      else if(p.type==='lost'||p.type==='lostclaim'){handleLost(p);}
+      else if(p.type==='rosterreq'){if(myReg)publish(myReg);}
+    }catch(e){}};
+  }
+  function guestReply(p){
+    gMsgs.unshift(p);renderGuestMsgs();gUnread++;updateGMsgBadge();
+    chime();toast(p.from,p.body);
+    try{if('Notification' in window && Notification.permission==='granted')new Notification(p.from,{body:p.body});}catch(e){}
+  }
+  function renderGuestMsgs(){
+    var h='';gMsgs.forEach(function(m){var t=new Date(m.time||Date.now()).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});h+='<div class="gmsg"><span class="gm-time">'+t+'</span><div class="gm-from">'+esc(m.from)+'</div><div>'+esc(m.body)+'</div></div>';});
+    document.getElementById('gMessages').innerHTML=h;
+    document.getElementById('gMsgEmpty').style.display=gMsgs.length?'none':'block';
+  }
+  function updateGMsgBadge(){var b=document.getElementById('gMsgBadge');if(!b)return;b.textContent=gUnread>0?(' '+gUnread):'';}
+  function val(id){var e=document.getElementById(id);return e?e.value.trim():"";}
+
+  function book(){
+    var name=val('bk-name')||"Guest",ci=val('bk-in'),co=val('bk-out'),g=val('bk-guests');
+    var parts=val('bk-room').split('|'),room=parts[0],price=parseInt(parts[1]),nights=1;
+    if(ci&&co){var dd=(new Date(co)-new Date(ci))/86400000;if(dd>0)nights=dd;}
+    var tot=price*nights,conf="SG"+Math.floor(1000+Math.random()*9000);
+    document.getElementById('bookMsg').innerHTML="Thank you, <b>"+esc(name)+"</b>!<br><b>"+room+"</b> for "+g+" guest(s)<br>"+nights+" night(s) &middot; <b>$"+tot+"</b><br>Confirmation #: <b>"+conf+"</b>";
+    document.getElementById('bookConfirm').classList.add('show');
+    publish({type:'booking',dept:'frontdesk',guestId:GUESTID,guestName:name,subject:name+' booked a '+room,body:g+' guest(s), '+nights+' night(s) · $'+tot+' · Conf# '+conf});
+  }
+  function checkin(){
+    var name=val('ci-name')||"Guest",type=val('ci-room');
+    var floor=type=="Presidential Suite"?9:type=="Deluxe Suite"?5:2;var num=floor*100+Math.floor(1+Math.random()*40);
+    document.getElementById('kcName').textContent=name;document.getElementById('kcType').textContent=type;document.getElementById('kcNum').textContent="ROOM "+num;
+    document.getElementById('ciConfirm').classList.add('show');
+    publish({type:'checkin',dept:'frontdesk',guestId:GUESTID,guestName:name,subject:name+' checked in',body:type+' · Room '+num});
+    publish({type:'task',dept:'bellhop',guestId:GUESTID,guestName:name,from:'Front Desk',subject:'🧳 Carry bags to Room '+num,body:name+' just checked into the '+type+' (Room '+num+'). Please help with their luggage!'});
+    myRoom=String(num);myRoomType=type;
+    myReg={type:'guest',guestId:GUESTID,name:name,acct:(myReg&&myReg.acct)||'',room:myRoom,rtype:type,status:'staying'};
+    publish(myReg);
+    toast('Bellhop notified! 🧳','On the way to Room '+num+' to help with your bags.');
+  }
+  var menu=[{n:"Cheeseburger & Fries",p:14,i:"&#127828;"},{n:"Margherita Pizza",p:16,i:"&#127829;"},{n:"Caesar Salad",p:11,i:"&#129367;"},{n:"Pancake Stack",p:10,i:"&#129374;"},{n:"Chocolate Cake",p:8,i:"&#127856;"},{n:"Ice Cream Sundae",p:7,i:"&#127848;"},{n:"Fresh Juice",p:5,i:"&#129380;"},{n:"Hot Coffee",p:4,i:"&#9749;"}];
+  var qty={};
+  function renderMenu(){var h="";menu.forEach(function(m,i){qty[i]=qty[i]||0;h+='<div class="menu-item"><div class="mi-left"><span class="mi-ico">'+m.i+'</span><div><h4>'+m.n+'</h4><span class="mi-price">$'+m.p+'</span></div></div><div><button class="qtybtn" onclick="chg('+i+',-1)">&minus;</button><span class="qty" id="q'+i+'">'+qty[i]+'</span><button class="qtybtn" onclick="chg('+i+',1)">+</button></div></div>';});document.getElementById('menu').innerHTML=h;updTot();}
+  function chg(i,d){qty[i]=Math.max(0,(qty[i]||0)+d);document.getElementById('q'+i).textContent=qty[i];updTot();}
+  function ordTotal(){var t=0;menu.forEach(function(m,i){t+=m.p*(qty[i]||0)});return t;}
+  function updTot(){document.getElementById('cartTotal').textContent="$"+ordTotal().toFixed(2);}
+  function orderFood(){
+    var items=[],count=0;menu.forEach(function(m,i){if(qty[i]>0){items.push(qty[i]+"× "+m.n.replace(/&.*?;/g,''));count+=qty[i];}});
+    var box=document.getElementById('orderConfirm');
+    if(count===0){box.querySelector('.big').textContent="Your cart is empty!";document.getElementById('orderMsg').textContent="Add some food first.";box.classList.add('show');return;}
+    var who=val('rs-name')||"A guest";
+    box.querySelector('.big').innerHTML="&#10003; Order Placed!";
+    document.getElementById('orderMsg').innerHTML=count+" item(s) &middot; <b>$"+ordTotal().toFixed(2)+"</b><br>Sent to the kitchen! A bellhop will deliver it soon. &#127869;";
+    box.classList.add('show');
+    publish({type:'order',dept:'frontdesk',guestId:GUESTID,guestName:who,subject:who+' ordered room service',body:items.join(', ')+' · $'+ordTotal().toFixed(2)});
+    publish({type:'task',dept:'bellhop',guestId:GUESTID,guestName:who,from:'Kitchen',subject:'Deliver food to '+who,body:items.join(', ')+' — bring it up hot!'});
+  }
+  function emFill(t){document.getElementById('em-subject').value=t;}
+
+  /* guest account */
+  function saveAccount(){
+    var name=val('ac-name');if(!name){alert('Enter your name first!');return;}
+    var email=val('ac-email');
+    myReg={type:'guest',guestId:GUESTID,name:name,acct:email,room:myRoom,rtype:myRoomType,status:'staying'};
+    publish(myReg);
+    document.getElementById('ac-info').innerHTML='<div class="panel" style="background:#faf6ec"><b>'+esc(name)+'</b>'+(email?('<br>&#9993; '+esc(email)):'')+(myRoom?('<br>&#127976; Room '+esc(myRoom)+' ('+esc(myRoomType)+')'):'<br>Not checked in yet')+'<br>&#11088; '+gPoints+' Star Points</div><p style="color:var(--ok);font-weight:600">&#10003; Account saved! The staff can see you now.</p>';
+    toast('Account saved!','Welcome, '+name+' &#128100;');
+  }
+
+  /* ===== guest Help / FAQ ===== */
+  var FAQ=[
+    {q:'⏰ What time is check-out?',a:'Check-out is at 11:00 AM. Need more time? Ask the front desk for a late check-out!'},
+    {q:'📶 What is the Wi-Fi password?',a:'Network: StarlightGuest · Password: welcome5star'},
+    {q:'🏊 When is the pool open?',a:'The rooftop pool is open 6am–10pm, heated year-round. Towels are right by the pool!'},
+    {q:'🍳 What time is breakfast?',a:'Breakfast is served 7–10am in the Starlight Restaurant. Dinner is 6–10pm.'},
+    {q:'🏋 Is there a gym?',a:'Yes! A 24/7 fitness center with modern equipment.'},
+    {q:'🐶 Can I bring my pet?',a:'Of course — pets stay free and get a comfy pet bed. Just let the front desk know!'},
+    {q:'🍽 How do I order food?',a:'Tap the Room Service page in this app, add your food, and place the order. A bellhop brings it up!'},
+    {q:'🚗 Is there parking?',a:'Yes — valet parking. Just hand us your keys and we will park your car.'},
+    {q:'🎬 What is there to do tonight?',a:'Movie night at 8pm with free popcorn in the lounge! Ask the Concierge for more ideas.'},
+    {q:'🔑 I lost my key card!',a:'No worries — visit the front desk and they will make you a new one right away.'}
+  ];
+  function renderFaq(){
+    var h='';FAQ.forEach(function(f,i){h+='<div class="faq-item" id="faq'+i+'" onclick="toggleFaq('+i+')"><div class="faq-q"><span>'+f.q+'</span><span class="arr">&#9654;</span></div><div class="faq-a">'+f.a+'</div></div>';});
+    var el=document.getElementById('faq');if(el)el.innerHTML=h;
+  }
+  function toggleFaq(i){var el=document.getElementById('faq'+i);if(el)el.classList.toggle('open');}
+
+  /* ===== guest Trivia ===== */
+  var TRIVIA=[
+    {q:'What does a bellhop do?',o:['Cooks the food','Carries guests’ luggage','Cleans the pool'],a:1},
+    {q:'How many stars does the very best hotel have?',o:['3 stars','5 stars','10 stars'],a:1},
+    {q:'What do you call the person who greets you at the front desk?',o:['Receptionist','Pilot','Lifeguard'],a:0},
+    {q:'What is a key card used for?',o:['To open your room','To call a taxi','To turn on the TV'],a:0},
+    {q:'Where can you go swimming at the hotel?',o:['The kitchen','The lobby','The pool'],a:2},
+    {q:'Who keeps the rooms clean and tidy?',o:['Housekeeping','The chef','The valet'],a:0},
+    {q:'What is room service?',o:['Food brought to your room','A type of bed','A parking spot'],a:0}
+  ];
+  var tIdx=0,tScore=0;
+  function renderTrivia(){
+    var box=document.getElementById('triviaBox');if(!box)return;
+    if(tIdx>=TRIVIA.length){
+      box.innerHTML='<div class="trivia-q">&#127881; All done!</div><div class="trivia-score">You scored '+tScore+' out of '+TRIVIA.length+' Star Points!</div><p>Show this to the front desk for a prize! &#11088;</p><button class="btn" onclick="restartTrivia()">Play Again</button>';
+      return;
+    }
+    var t=TRIVIA[tIdx],h='<div class="trivia-score">Star Points: '+tScore+' &#11088; &nbsp; Question '+(tIdx+1)+' of '+TRIVIA.length+'</div>';
+    h+='<div class="trivia-q">'+esc(t.q)+'</div><div class="trivia-opts">';
+    t.o.forEach(function(opt,i){h+='<button onclick="answerTrivia('+i+')">'+esc(opt)+'</button>';});
+    h+='</div>';box.innerHTML=h;
+  }
+  function answerTrivia(i){
+    var t=TRIVIA[tIdx],btns=document.querySelectorAll('#triviaBox .trivia-opts button');
+    btns.forEach(function(b){b.disabled=true;});
+    if(i===t.a){btns[i].className='right';tScore++;addPoints(1);chime();}
+    else{btns[i].className='wrong';btns[t.a].className='right';}
+    setTimeout(function(){tIdx++;renderTrivia();},1100);
+  }
+  function restartTrivia(){tIdx=0;tScore=0;renderTrivia();}
+
+  /* ===== Star Points + Gift Shop ===== */
+  var gPoints=0;
+  function addPoints(n){gPoints+=n;updateShopPoints();}
+  function updateShopPoints(){var el=document.getElementById('shopPoints');if(el)el.textContent=gPoints;}
+  var SHOP=[
+    {n:'Free Dessert',c:3,e:'&#127856;'},{n:'Pool Float',c:5,e:'&#127946;'},
+    {n:'Pick the Movie',c:4,e:'&#127909;'},{n:'Room Upgrade',c:8,e:'&#11088;'},
+    {n:'Late Checkout',c:6,e:'&#9203;'},{n:'Stuffed Animal',c:7,e:'&#129528;'},
+    {n:'Extra Snacks',c:2,e:'&#127871;'}
+  ];
+  function renderShop(){
+    var h='';SHOP.forEach(function(s,i){h+='<div class="shop-item"><div class="si-left"><span class="si-ico">'+s.e+'</span><div><div>'+s.n+'</div><span class="si-cost">'+s.c+' &#11088;</span></div></div><button onclick="buyItem('+i+')">Get it</button></div>';});
+    var el=document.getElementById('shopList');if(el)el.innerHTML=h;
+  }
+  function buyItem(i){
+    var s=SHOP[i];
+    if(gPoints<s.c){alert('Not enough Star Points! Play Trivia to earn more. &#127922;');return;}
+    gPoints-=s.c;updateShopPoints();
+    toast('You got: '+s.n,'Show the front desk to claim it! '+s.e);chime();
+    publish({type:'task',dept:'frontdesk',from:'Gift Shop',subject:'Prize claim: '+s.n,body:'A guest redeemed '+s.c+' Star Points for '+s.n+'. Please give it to them!'});
+  }
+
+  /* ===== Reviews ===== */
+  var rvStars=0;
+  function renderStars(){var h='';for(var i=1;i<=5;i++)h+='<span class="'+(i<=rvStars?'lit':'')+'" onclick="setStars('+i+')">&#9733;</span>';var el=document.getElementById('starPick');if(el)el.innerHTML=h;}
+  function setStars(n){rvStars=n;renderStars();}
+  function submitReview(){
+    if(!rvStars){alert('Tap the stars to give a rating first!');return;}
+    var name=val('rv-name')||'A guest',c=val('rv-comment')||'(no comment)';
+    document.getElementById('rvMsg').innerHTML='You gave '+rvStars+' &#11088; — the front desk has been notified!';
+    document.getElementById('rvConfirm').classList.add('show');
+    publish({type:'review',dept:'all',from:name,stars:rvStars,subject:name+' left a '+rvStars+'&#9733; review',body:'"'+c+'" — '+rvStars+' out of 5 stars'});
+  }
+
+  /* ===== Wake-up call ===== */
+  var wakeTimer=null,wakeTarget='';
+  function setWake(){
+    var t=val('wakeTime');if(!t){alert('Pick a time first!');return;}
+    wakeTarget=t;
+    document.getElementById('wakeStatus').innerHTML='&#9200; Wake-up call set for <b>'+t+'</b>.<br><button class="btn ghost" onclick="cancelWake()" style="margin-top:8px">Cancel</button>';
+    if(wakeTimer)clearInterval(wakeTimer);
+    wakeTimer=setInterval(checkWake,15000);
+    toast('Wake-up call set','For '+t+' &#9200;');
+  }
+  function checkWake(){var n=new Date(),hh=('0'+n.getHours()).slice(-2),mm=('0'+n.getMinutes()).slice(-2);if(hh+':'+mm===wakeTarget){ringWake();clearInterval(wakeTimer);wakeTimer=null;document.getElementById('wakeStatus').innerHTML='&#9200; Wake up! Good morning! &#9728;';}}
+  function cancelWake(){if(wakeTimer){clearInterval(wakeTimer);wakeTimer=null;}wakeTarget='';document.getElementById('wakeStatus').innerHTML='Wake-up call cancelled.';}
+  function ringWake(){
+    try{var a=new (window.AudioContext||window.webkitAudioContext)();for(var k=0;k<6;k++){[988,784].forEach(function(f,i){var o=a.createOscillator(),g=a.createGain();o.frequency.value=f;o.connect(g);g.connect(a.destination);var t=a.currentTime+k*0.4+i*0.2;g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.4,t+0.03);g.gain.exponentialRampToValueAtTime(0.0001,t+0.18);o.start(t);o.stop(t+0.2);});}}catch(e){}
+    toast('&#9200; WAKE UP!','Good morning! Time to start your day! &#9728;');
+    try{if('Notification' in window && Notification.permission==='granted')new Notification('&#9200; Wake-up call!',{body:'Good morning!'});}catch(e){}
+  }
+
+  /* ===== Lost & Found (shared) ===== */
+  var lostItems=[];
+  function postLost(){
+    var item=val('lostItem');if(!item){alert('What was lost or found?');return;}
+    var note=val('lostNote'),id='l'+Date.now()+Math.floor(Math.random()*999);
+    publish({type:'lost',id:id,item:item,note:note,from:(typeof GUESTID!=='undefined'&&GUESTID)?'A guest':'Staff',status:'open'});
+    document.getElementById('lostItem').value='';document.getElementById('lostNote').value='';
+    toast('Posted to Lost & Found',item);
+  }
+  function handleLost(p){
+    if(p.type==='lost'){if(!lostItems.some(function(x){return x.id===p.id;}))lostItems.unshift({id:p.id,item:p.item,note:p.note,from:p.from,status:'open'});}
+    else if(p.type==='lostclaim'){lostItems.forEach(function(x){if(x.id===p.id)x.status='claimed';});}
+    renderLost();
+  }
+  function claimLost(id){publish({type:'lostclaim',id:id});lostItems.forEach(function(x){if(x.id===id)x.status='claimed';});renderLost();toast('Claimed!','Item marked as found &#10003;');}
+  function renderLost(){
+    var el=document.getElementById('lostList');if(!el)return;
+    if(!lostItems.length){el.innerHTML='<p style="color:#8a8e96;font-style:italic;text-align:center;padding:20px">Nothing on the board yet.</p>';return;}
+    var h='';lostItems.forEach(function(x){h+='<div class="lost-item'+(x.status==='claimed'?' claimed':'')+'"><h4>'+esc(x.item)+'</h4><p>'+esc(x.note||'')+' &middot; posted by '+esc(x.from)+'</p>'+(x.status==='claimed'?'<p style="color:var(--ok);font-weight:600">&#10003; Claimed</p>':'<button onclick="claimLost(\''+x.id+'\')">This is mine / Found it</button>')+'</div>';});
+    el.innerHTML=h;
+  }
+  function emailDesk(){
+    var who=val('em-name')||"A guest",dept=val('em-dept'),subj=val('em-subject'),body=val('em-body')||subj;
+    if(!subj&&!body){alert('Type a subject or message first!');return;}
+    if(!subj)subj=body;
+    document.getElementById('emMsg').innerHTML="Your message was sent to "+ROLES[dept].name+". They'll help you soon! &#128231;";
+    document.getElementById('emConfirm').classList.add('show');
+    publish({type:'email',dept:dept,guestId:GUESTID,guestName:who,from:who,subject:subj,body:body});
+  }
+  renderMenu();renderFaq();renderTrivia();renderShop();renderStars();renderLost();updateShopPoints();
+</script>
+</body>
+</html>
